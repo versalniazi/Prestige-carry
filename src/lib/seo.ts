@@ -44,7 +44,6 @@ export function organizationSchema() {
     logo: absoluteUrl("/icon.svg"),
     description: site.description,
     founder: { "@type": "Person", name: site.owner },
-    ...(company.phone ? { telephone: company.phone } : {}),
     ...(company.address.length
       ? { address: { "@type": "PostalAddress", streetAddress: company.address.join(", ") } }
       : {}),
@@ -53,7 +52,6 @@ export function organizationSchema() {
       "@type": "ContactPoint",
       contactType: "customer service",
       email: site.email,
-      ...(company.phone ? { telephone: company.phone } : {}),
     },
     knowsAbout: ["Digital Marketing", "Website Development", "Graphic Design", "Search Engine Optimization", "Branding"],
   };

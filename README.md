@@ -39,7 +39,7 @@ Other scripts: `npm run build`, `npm start`, `npm run lint`, `npm run typecheck`
 | `NEXT_PUBLIC_SITE_URL` | Yes, in production | Your live domain, e.g. `https://www.example.com`. Used for canonical URLs, the sitemap, Open Graph tags and schema. On Vercel it falls back to the project's production URL. |
 | `RESEND_API_KEY` | For form delivery | API key from [Resend](https://resend.com). |
 | `CONTACT_FROM_EMAIL` | For form delivery | Sender address on a domain you've verified in Resend, e.g. `Prestige Carry Website <website@your-domain.com>`. |
-| `CONTACT_TO_EMAIL` | Optional | Inbox that receives enquiries. Defaults to `Prestigecarrylimited1@gmail.com`. |
+| `CONTACT_TO_EMAIL` | Optional | Inbox that receives enquiries. Defaults to `info@prestigecarry.xyz`. |
 
 ## Contact form: setup required
 
@@ -62,7 +62,7 @@ The endpoint is `src/app/api/contact/route.ts`. It calls Resend's HTTP API direc
 ## Updating content
 
 - **Company details** (name, owner, email, navigation): `src/lib/site.ts`
-- **Phone, registered address, company number, country of registration**: the `company` object in `src/lib/site.ts`. Each value appears in the footer, the contact page, the legal pages and the schema markup as soon as it is filled in, and stays hidden while empty. Only enter real details.
+- **Registered address, company number, country of registration**: the `company` object in `src/lib/site.ts`. Each value appears in the footer, the contact page, the legal pages and the schema markup as soon as it is filled in, and stays hidden while empty. Only enter real details.
 - **FAQs**: `src/data/faqs.ts`
 - **Portfolio**: `src/data/portfolio.ts`. `projects` holds real client work and is empty for now. Add entries there and a "Recent projects" section appears on the Portfolio page and homepage automatically. You can put images in `public/portfolio/` and set `image`. `offerings` describes the types of work we deliver and is not presented as client projects.
 - **Service page content**: `src/app/services/*/page.tsx`

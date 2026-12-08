@@ -15,7 +15,7 @@ export const site = {
   name: "Prestige Carry Limited",
   shortName: "Prestige Carry",
   owner: "Muhammad Shoaib",
-  email: "Prestigecarrylimited1@gmail.com",
+  email: "info@prestigecarry.xyz",
   url: resolveSiteUrl(),
   domain: "prestigecarry.xyz",
   tagline: "Digital marketing, website development & graphic design.",
@@ -25,13 +25,11 @@ export const site = {
 
 /**
  * OFFICIAL COMPANY DETAILS
- * Fill these in with your real, registered details. Each one appears in the
+ * Fill these in with your real, registered details (no phone number is shown on the site). Each one appears in the
  * footer, contact page, legal pages and schema markup as soon as it is set.
  * Leave a value empty ("") to hide it. Never enter details that aren't real.
  */
 export const company: {
-  /** e.g. "+44 20 1234 5678" */
-  phone: string;
   /** Registered business address, one line per array item. */
   address: string[];
   /** Company registration number, e.g. "12345678". */
@@ -39,7 +37,6 @@ export const company: {
   /** Where the company is registered, e.g. "England and Wales". Used for governing law. */
   registeredIn: string;
 } = {
-  phone: "",
   address: [],
   registrationNumber: "",
   registeredIn: "",

@@ -23,7 +23,7 @@ export const generalFaqs: FAQ[] = [
   },
   {
     q: "How do I start a project?",
-    a: "Simply get in touch through our contact form or email us at Prestigecarrylimited1@gmail.com. Tell us about your business, what you need and any deadlines. We will reply to discuss your goals, ask any clarifying questions and then share a proposal outlining scope, timeline and cost.",
+    a: "Simply get in touch through our contact form or email us at info@prestigecarry.xyz. Tell us about your business, what you need and any deadlines. We will reply to discuss your goals, ask any clarifying questions and then share a proposal outlining scope, timeline and cost.",
   },
   {
     q: "How long does website development take?",
@@ -47,7 +47,7 @@ export const generalFaqs: FAQ[] = [
   },
   {
     q: "How do I contact Prestige Carry Limited?",
-    a: "You can reach us by email at Prestigecarrylimited1@gmail.com or by using the contact form on our website. We aim to reply to every enquiry as promptly as possible.",
+    a: "You can reach us by email at info@prestigecarry.xyz or by using the contact form on our website. We aim to reply to every enquiry as promptly as possible.",
   },
 ];
 

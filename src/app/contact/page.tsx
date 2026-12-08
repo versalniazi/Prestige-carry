@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us — Start Your Project",
   description:
-    "Contact Prestige Carry Limited about digital marketing, website development or graphic design. Send an enquiry or email Prestigecarrylimited1@gmail.com.",
+    "Contact Prestige Carry Limited about digital marketing, website development or graphic design. Send an enquiry or email info@prestigecarry.xyz.",
   path: "/contact",
 });
 
