@@ -23,7 +23,7 @@ export function ProjectArt({ project, priority = false }: { project: Project; pr
       className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]"
       style={{ background: `radial-gradient(120% 90% at 0% 0%, ${a}55, transparent 60%), radial-gradient(100% 80% at 100% 100%, ${b}55, transparent 60%), #0B1020` }}
       role="img"
-      aria-label={`Illustrative artwork for ${project.title}`}
+      aria-label={`Artwork representing ${project.title}`}
     >
       <div className="grid-bg absolute inset-0 opacity-50" />
       {project.category === "Website Development" && <WebArt a={a} b={b} />}

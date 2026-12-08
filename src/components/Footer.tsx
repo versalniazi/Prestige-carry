@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { Logo } from "./Logo";
+import { CompanyDetails, legalIdentity } from "./CompanyDetails";
 import { legalLinks, mainNav, serviceLinks, site } from "@/lib/site";
 
 export function Footer() {
@@ -28,6 +29,7 @@ export function Footer() {
               </span>
               <span className="truncate">{site.email}</span>
             </a>
+            <CompanyDetails className="mt-6" />
           </div>
 
           <nav aria-label="Services" className="lg:col-span-3">
@@ -78,8 +80,8 @@ export function Footer() {
 
         <div className="hairline" />
         <div className="flex flex-col gap-4 py-8 text-sm text-mist-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {site.name}. All rights reserved.
+          <p className="max-w-2xl">
+            © {year} {legalIdentity(site.name)}. All rights reserved.
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((l) => (

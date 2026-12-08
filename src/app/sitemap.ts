@@ -13,6 +13,7 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
   { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
   { path: "/terms-of-service", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/refund-policy", priority: 0.2, changeFrequency: "yearly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

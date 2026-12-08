@@ -22,7 +22,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { CtaSection } from "@/components/CtaSection";
 import { JsonLd } from "@/components/JsonLd";
 import { generalFaqs } from "@/data/faqs";
-import { projects } from "@/data/portfolio";
+import { offerings, projects } from "@/data/portfolio";
 import { faqSchema, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -123,11 +123,14 @@ const capabilities = [
 ];
 
 export default function HomePage() {
-  const featured = [
-    projects.find((p) => p.category === "Website Development"),
-    projects.find((p) => p.category === "Graphic Design"),
-    projects.find((p) => p.category === "Digital Marketing"),
-  ].filter((p): p is NonNullable<typeof p> => Boolean(p));
+  // Show real client projects when there are any; otherwise show one example of what we deliver per service.
+  const hasProjects = projects.length > 0;
+  const source = hasProjects ? projects : offerings;
+  const featured = hasProjects
+    ? projects.slice(0, 3)
+    : (["Website Development", "Graphic Design", "Digital Marketing"] as const)
+        .map((c) => source.find((p) => p.category === c))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const homeFaqs = generalFaqs.slice(0, 6);
 
   return (
@@ -288,9 +291,13 @@ export default function HomePage() {
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
             align="left"
-            eyebrow="Featured work"
+            eyebrow={hasProjects ? "Featured work" : "What we deliver"}
             title={<span id="work-heading">A glimpse of what we create</span>}
-            intro="Illustrative sample concepts showing the style and quality of work we deliver across our three services."
+            intro={
+              hasProjects
+                ? "A selection of recent projects across our three services."
+                : "Online stores, brand identities and campaigns: a look at the kinds of projects we take on for businesses."
+            }
           />
           <ButtonLink href="/portfolio" variant="secondary" arrow className="shrink-0">
             View portfolio

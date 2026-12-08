@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteUrl, site } from "./site";
+import { absoluteUrl, company, site } from "./site";
 
 type PageMetaInput = {
   title: string;
@@ -44,10 +44,16 @@ export function organizationSchema() {
     logo: absoluteUrl("/icon.svg"),
     description: site.description,
     founder: { "@type": "Person", name: site.owner },
+    ...(company.phone ? { telephone: company.phone } : {}),
+    ...(company.address.length
+      ? { address: { "@type": "PostalAddress", streetAddress: company.address.join(", ") } }
+      : {}),
+    ...(company.registrationNumber ? { identifier: company.registrationNumber } : {}),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
       email: site.email,
+      ...(company.phone ? { telephone: company.phone } : {}),
     },
     knowsAbout: ["Digital Marketing", "Website Development", "Graphic Design", "Search Engine Optimization", "Branding"],
   };

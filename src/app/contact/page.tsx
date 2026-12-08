@@ -4,6 +4,7 @@ import { Mail, Clock, FileText, MessagesSquare } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/ui";
 import { ContactForm } from "@/components/ContactForm";
+import { CompanyDetails, hasCompanyDetails } from "@/components/CompanyDetails";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -55,6 +56,13 @@ export default function ContactPage() {
                 {site.email}
               </a>
             </div>
+
+            {hasCompanyDetails && (
+              <div className="card p-8">
+                <h2 className="text-xl font-semibold">Company details</h2>
+                <CompanyDetails className="mt-5" />
+              </div>
+            )}
 
             <div className="card p-8">
               <h2 className="text-xl font-semibold">What happens next?</h2>

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { POLICY_LAST_UPDATED } from "@/lib/legal";
+import { legalIdentity } from "@/components/CompanyDetails";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
@@ -16,16 +18,16 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       title="Privacy Policy"
       path="/privacy-policy"
-      updated="[Insert date of publication]"
+      updated={POLICY_LAST_UPDATED}
       intro="We respect your privacy. This policy explains what information we collect through this website, how we use it and the choices you have."
     >
       <h2>1. Who we are</h2>
       <p>
-        This website is operated by {site.name} (“we”, “us” or “our”), a digital services agency providing digital
-        marketing, website development and graphic design services. For any privacy-related questions, you can contact
+        This website is operated by {legalIdentity(site.name)} (“we”, “us” or “our”), a digital services agency
+        providing digital marketing, website development and graphic design services. We are responsible for the
+        personal information collected through this website. For any privacy-related questions, you can contact
         us at {mail}.
       </p>
-      <p>[Insert registered company details and address here, if required in your jurisdiction.]</p>
 
       <h2>2. Information we collect</h2>
       <h3>Information you provide</h3>
@@ -39,8 +41,8 @@ export default function PrivacyPolicyPage() {
       <h3>Information collected automatically</h3>
       <p>
         Like most websites, our hosting provider may automatically record technical information such as your IP
-        address, browser type, device information and pages visited, for security and performance purposes. [If you
-        add analytics or advertising tools, describe them here, including any cookies they set.]
+        address, browser type, device information and pages visited, for security and performance purposes. We do not currently
+        use analytics or advertising tracking tools on this website.
       </p>
 
       <h2>3. How we use your information</h2>
@@ -57,8 +59,7 @@ export default function PrivacyPolicyPage() {
       <p>
         Where applicable data protection laws require a legal basis, we generally process your information on the
         basis of your consent, to take steps at your request before entering into a contract, for our legitimate
-        interests in running our business and responding to enquiries, or to comply with legal obligations. [Review
-        and adjust to reflect the laws that apply to the company.]
+        interests in running our business and responding to enquiries, or to comply with legal obligations.
       </p>
 
       <h2>5. Sharing your information</h2>
@@ -82,7 +83,9 @@ export default function PrivacyPolicyPage() {
       <h2>7. Data retention</h2>
       <p>
         We keep enquiry information only for as long as necessary to respond to you, manage any resulting business
-        relationship and meet legal or accounting obligations. [Insert specific retention periods if applicable.]
+        relationship and meet legal or accounting obligations. Enquiries that do not lead to a project are normally
+        deleted within 24 months. Records relating to client projects, contracts and invoices are kept for as long as
+        tax and accounting laws require.
       </p>
 
       <h2>8. Data security</h2>
@@ -104,8 +107,9 @@ export default function PrivacyPolicyPage() {
 
       <h2>10. International transfers</h2>
       <p>
-        Our service providers may process information in countries other than your own. Where required, we will take
-        appropriate steps to ensure your information is protected. [Review based on providers used.]
+        Our service providers may process information in countries other than your own. Where required, we rely on
+        appropriate safeguards offered by those providers, such as standard contractual protections, to keep your
+        information protected.
       </p>
 
       <h2>11. Children’s privacy</h2>

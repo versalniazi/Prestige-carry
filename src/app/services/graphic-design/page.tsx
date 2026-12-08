@@ -61,7 +61,7 @@ function DesignShowcase() {
       <SectionHeading
         eyebrow="Design showcase"
         title={<span id="showcase-heading">Design for every touchpoint</span>}
-        intro="An illustrative look at the kinds of design assets we create. These are sample visuals, not client work."
+        intro="From your logo to your packaging, we design every place your brand meets its customers."
       />
       <div className="mt-16 grid auto-rows-[220px] gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-hidden="true">
         {/* Logo / identity */}

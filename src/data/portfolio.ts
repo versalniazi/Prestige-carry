@@ -1,122 +1,112 @@
 /**
  * PORTFOLIO DATA
  * ------------------------------------------------------------------
- * The entries below are ILLUSTRATIVE SAMPLE CONCEPTS created to show how
- * work will be presented. They are NOT real clients or completed projects.
+ * `projects`  – REAL completed client work only. Empty until you add some.
+ *               When it has entries, a "Recent projects" section appears on the
+ *               Portfolio page and the homepage automatically.
+ * `offerings` – the types of work we deliver in each service. These describe
+ *               our services; they are not presented as client projects.
  *
- * To add a real project:
- *   1. Add an object to `projects` with `isSample: false`.
- *   2. Optionally add an image to /public/portfolio/ and set `image`
- *      (e.g. "/portfolio/my-project.jpg"). Without an image, a generated
- *      artwork based on `category` and `palette` is shown.
- *   3. Remove sample entries when you no longer need them.
+ * To add a real project, add an object to `projects`. Optionally put an image in
+ * /public/portfolio/ and set `image` (e.g. "/portfolio/my-project.jpg"). Without
+ * an image, a generated artwork based on `category` and `palette` is shown.
+ * Only add work you actually did, with the client's permission.
  */
 
 export type ProjectCategory = "Digital Marketing" | "Website Development" | "Graphic Design";
 
-export type Project = {
+export type PortfolioItem = {
   slug: string;
   title: string;
   category: ProjectCategory;
   summary: string;
   deliverables: string[];
   palette: [string, string];
-  isSample: boolean;
+  /** Optional client name for real projects (only with permission). */
+  client?: string;
   image?: string;
   imageAlt?: string;
 };
 
+/** @deprecated alias kept for readability in components */
+export type Project = PortfolioItem;
+
 export const projectCategories: ProjectCategory[] = ["Digital Marketing", "Website Development", "Graphic Design"];
 
-export const projects: Project[] = [
+/** Real client projects. Add entries here as you complete work. */
+export const projects: PortfolioItem[] = [];
+
+export const offerings: PortfolioItem[] = [
   {
-    slug: "boutique-store-concept",
-    title: "Boutique E-commerce Store",
+    slug: "ecommerce-stores",
+    title: "E-commerce Stores",
     category: "Website Development",
-    summary:
-      "A concept online store for a fashion boutique, focused on elegant product presentation, effortless navigation and a smooth mobile checkout.",
-    deliverables: ["Shopify store design", "Product page layouts", "Mobile-first checkout flow"],
+    summary: "Online stores that present products beautifully and guide shoppers smoothly from browsing to a mobile-friendly checkout.",
+    deliverables: ["Shopify & WooCommerce", "Product page design", "Checkout setup"],
     palette: ["#4F74FF", "#8B5CF6"],
-    isSample: true,
   },
   {
-    slug: "cafe-brand-identity-concept",
-    title: "Artisan Café Brand Identity",
+    slug: "brand-identity-systems",
+    title: "Brand Identity Systems",
     category: "Graphic Design",
-    summary:
-      "A demonstration brand identity for an independent café — warm, crafted and memorable across signage, cups and social media.",
-    deliverables: ["Logo suite", "Colour & type system", "Packaging mock-ups"],
+    summary: "Logos, colour palettes and typography brought together into one consistent identity, with guidelines for using it.",
+    deliverables: ["Logo suite", "Colour & type system", "Brand guidelines"],
     palette: ["#E9D8B4", "#B7791F"],
-    isSample: true,
   },
   {
-    slug: "fitness-social-campaign-concept",
-    title: "Fitness Studio Social Campaign",
+    slug: "social-media-campaigns",
+    title: "Social Media Campaigns",
     category: "Digital Marketing",
-    summary:
-      "A sample launch campaign plan for a fitness studio, combining audience research, a content calendar and Meta Ads creative directions.",
+    summary: "Campaigns built on audience research, with a planned content calendar and creative for Facebook and Instagram ads.",
     deliverables: ["Audience research", "Content calendar", "Meta Ads creatives"],
     palette: ["#10B981", "#4F74FF"],
-    isSample: true,
   },
   {
-    slug: "consultancy-website-concept",
-    title: "Professional Consultancy Website",
+    slug: "business-websites",
+    title: "Business & Corporate Websites",
     category: "Website Development",
-    summary:
-      "An illustrative corporate website concept for a consultancy — clear service architecture, trust-led messaging and lead-generating contact paths.",
-    deliverables: ["Information architecture", "WordPress build concept", "SEO-ready structure"],
+    summary: "Multi-page websites with clear service pages, trust-building content and simple ways for visitors to get in touch.",
+    deliverables: ["Site structure", "WordPress or custom build", "SEO-ready setup"],
     palette: ["#7395FF", "#0EA5E9"],
-    isSample: true,
   },
   {
-    slug: "skincare-packaging-concept",
-    title: "Skincare Packaging Line",
+    slug: "packaging-design",
+    title: "Packaging & Labels",
     category: "Graphic Design",
-    summary:
-      "A demo packaging system for a minimalist skincare range, balancing shelf impact with a calm, premium visual language.",
-    deliverables: ["Packaging design", "Label system", "Product photography direction"],
+    summary: "Packaging and label systems that stand out on the shelf and match the quality of the product inside.",
+    deliverables: ["Packaging design", "Label system", "Print-ready files"],
     palette: ["#F0ABFC", "#8B5CF6"],
-    isSample: true,
   },
   {
-    slug: "local-service-seo-concept",
-    title: "Local Service SEO Strategy",
+    slug: "seo-strategy",
+    title: "SEO Strategy & Optimisation",
     category: "Digital Marketing",
-    summary:
-      "A sample SEO roadmap for a service-based business, covering technical health, on-page optimisation and a content plan built around customer questions.",
-    deliverables: ["SEO audit framework", "Keyword strategy", "Content roadmap"],
+    summary: "A plan covering technical health, on-page improvements and content built around what customers search for.",
+    deliverables: ["SEO audit", "Keyword strategy", "Content plan"],
     palette: ["#F59E0B", "#EF4444"],
-    isSample: true,
   },
   {
-    slug: "saas-landing-page-concept",
-    title: "SaaS Product Landing Page",
+    slug: "landing-pages",
+    title: "Landing Pages",
     category: "Website Development",
-    summary:
-      "A conversion-focused landing page concept for a software product, with a sharp value proposition, feature storytelling and clear calls to action.",
-    deliverables: ["Landing page design", "Responsive build", "Speed optimisation"],
+    summary: "Focused pages for launches and campaigns, with a sharp message, clear calls to action and fast loading.",
+    deliverables: ["Page design", "Responsive build", "Speed optimisation"],
     palette: ["#22D3EE", "#8B5CF6"],
-    isSample: true,
   },
   {
-    slug: "restaurant-ad-creatives-concept",
-    title: "Restaurant Advertising Creatives",
+    slug: "advertising-creatives",
+    title: "Advertising & Social Creatives",
     category: "Graphic Design",
-    summary:
-      "A set of sample advertising creatives and social media graphics for a restaurant’s seasonal menu promotion.",
-    deliverables: ["Social media graphics", "Ad creatives", "Promotional banners"],
+    summary: "Social media graphics, ad creatives and banners sized for each platform and designed to be noticed.",
+    deliverables: ["Social graphics", "Ad creatives", "Web banners"],
     palette: ["#FB7185", "#F59E0B"],
-    isSample: true,
   },
   {
-    slug: "startup-google-ads-concept",
-    title: "Startup Google Ads Launch",
+    slug: "google-ads-campaigns",
+    title: "Google Ads Campaigns",
     category: "Digital Marketing",
-    summary:
-      "An illustrative Google Ads campaign structure for a new startup — search campaigns, ad copy variations and a measurement plan.",
-    deliverables: ["Campaign structure", "Ad copywriting", "Conversion tracking plan"],
+    summary: "Search campaigns with a clear structure, tested ad copy and conversion tracking set up from day one.",
+    deliverables: ["Campaign structure", "Ad copywriting", "Conversion tracking"],
     palette: ["#4F74FF", "#10B981"],
-    isSample: true,
   },
 ];

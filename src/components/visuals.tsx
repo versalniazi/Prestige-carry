@@ -93,7 +93,6 @@ export function HeroVisual() {
             />
           ))}
         </div>
-        <p className="mt-3 text-[9px] text-mist-500">Illustrative visual</p>
       </div>
 
       {/* Brand palette card */}

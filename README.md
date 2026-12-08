@@ -14,11 +14,12 @@ Built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind
 | `/services/digital-marketing` | Digital Marketing |
 | `/services/website-development` | Website Development |
 | `/services/graphic-design` | Graphic Design |
-| `/portfolio` | Portfolio, with category filters |
+| `/portfolio` | Portfolio: real projects (once added) plus a filterable "What we deliver" showcase |
 | `/faqs` | FAQs, grouped by topic |
 | `/contact` | Contact form and email |
-| `/privacy-policy` | Privacy Policy (draft) |
-| `/terms-of-service` | Terms of Service (draft) |
+| `/privacy-policy` | Privacy Policy |
+| `/terms-of-service` | Terms of Service |
+| `/refund-policy` | Refund & Cancellation Policy |
 | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/opengraph-image` | Generated SEO assets |
 
 ## Getting started
@@ -61,10 +62,11 @@ The endpoint is `src/app/api/contact/route.ts`. It calls Resend's HTTP API direc
 ## Updating content
 
 - **Company details** (name, owner, email, navigation): `src/lib/site.ts`
+- **Phone, registered address, company number, country of registration**: the `company` object in `src/lib/site.ts`. Each value appears in the footer, the contact page, the legal pages and the schema markup as soon as it is filled in, and stays hidden while empty. Only enter real details.
 - **FAQs**: `src/data/faqs.ts`
-- **Portfolio**: `src/data/portfolio.ts`. Every current entry is a clearly labelled **sample concept**, not client work. To add a real project, add an entry with `isSample: false`, and optionally put an image in `public/portfolio/` and set `image`.
+- **Portfolio**: `src/data/portfolio.ts`. `projects` holds real client work and is empty for now. Add entries there and a "Recent projects" section appears on the Portfolio page and homepage automatically. You can put images in `public/portfolio/` and set `image`. `offerings` describes the types of work we deliver and is not presented as client projects.
 - **Service page content**: `src/app/services/*/page.tsx`
-- **Legal pages**: `src/app/privacy-policy/page.tsx` and `src/app/terms-of-service/page.tsx`. These are drafts with `[bracketed placeholders]` for the publication date, jurisdiction, registered details and retention periods. Have them reviewed by a legal professional before you publish.
+- **Legal pages**: `src/app/privacy-policy`, `src/app/terms-of-service` and `src/app/refund-policy`. The "last updated" date is in `src/lib/legal.ts`. They include business policy choices (30-day quote validity, 14-day payment terms, 30 days' notice for monthly services, refund timings) that you should confirm match how you work. Having a legal professional review them is still recommended.
 - **Testimonials**: there is no testimonials section, because none were supplied. Add one only with real, permission-granted testimonials.
 - **Brand colours and fonts**: `tailwind.config.ts` and `src/app/globals.css`
 
@@ -91,7 +93,6 @@ The contact form needs a server runtime, so a purely static export won't deliver
 ### After launch
 
 - Submit `https://your-domain/sitemap.xml` in Google Search Console.
-- Fill in the bracketed placeholders in the legal pages.
 - If you add analytics or advertising pixels, update the Privacy Policy and add a cookie consent banner if your jurisdiction requires one.
 
 ## Project structure
